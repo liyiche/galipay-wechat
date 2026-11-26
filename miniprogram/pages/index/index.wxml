@@ -1,0 +1,126 @@
+<view class="app">
+  <view class="topbar">
+    <image class="logo" src="/images/logo.jpg" mode="heightFix" />
+    <view class="tabs">
+      <view class="tab {{tab === 'checkout' ? 'active' : ''}}" data-tab="checkout" bindtap="onTab">结账</view>
+      <view class="tab {{tab === 'setup' ? 'active' : ''}}" data-tab="setup" bindtap="onTab">设置</view>
+    </view>
+  </view>
+
+  <!-- 结账页 -->
+  <view class="page" wx:if="{{tab === 'checkout'}}">
+    <view class="total-card">
+      <view class="total-label">应付金额</view>
+      <view class="total-amount"><text class="yen">¥</text><text class="total">{{total}}</text></view>
+      <view class="chips" wx:if="{{chips.length}}">
+        <view class="chip {{c.warn ? 'warn' : ''}}" wx:for="{{chips}}" wx:for-item="c" wx:key="n">
+          <text class="chip-n">{{c.n}}号</text> ¥{{c.pText}}{{c.times}}{{c.warn ? ' 超卖' : ''}}
+        </view>
+      </view>
+      <view class="total-detail">{{detail}}</view>
+    </view>
+
+    <view class="grid-wrap">
+      <scroll-view class="fill" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="grid-inner">
+          <view class="grid">
+            <view
+              wx:for="{{items}}"
+              wx:key="n"
+              class="item {{item.q ? 'on' : ''}} {{item.over ? 'over' : ''}}"
+              hover-class="item-hover"
+              hover-stay-time="60"
+              data-i="{{index}}"
+              bindtap="onItemTap"
+            >
+              <text class="qty" wx:if="{{item.q}}">×{{item.q}}</text>
+              <view class="minus" wx:if="{{item.q}}" data-i="{{index}}" catchtap="onMinus">−</view>
+              <text class="no">{{item.n}}</text>
+              <text class="pr">¥{{item.pText}}{{item.stockTxt}}</text>
+            </view>
+          </view>
+          <view class="empty" wx:if="{{!items.length}}">
+            <view>还没有商品</view>
+            <view>先去「设置」添加序号和价格</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="rules">
+      <view class="rule {{rules.mai ? 'on' : ''}}" data-rule="mai" hover-class="rule-hover" bindtap="onRule">
+        <text class="rule-name">拍了麦序</text><text class="rule-val">-20</text>
+      </view>
+      <view class="rule {{rules.deng ? 'on' : ''}}" data-rule="deng" hover-class="rule-hover" bindtap="onRule">
+        <text class="rule-name">灯牌</text><text class="rule-val">-1</text>
+      </view>
+      <view class="rule {{rules.full ? 'on' : ''}}" data-rule="full" hover-class="rule-hover" bindtap="onRule">
+        <text class="rule-name">每满100</text><text class="rule-val">-5</text>
+      </view>
+    </view>
+
+    <view class="actions">
+      <view class="btn-clear" hover-class="btn-clear-hover" bindtap="onClear">清空</view>
+      <view class="btn-done" hover-class="btn-hover" bindtap="onDone">完成，下一单</view>
+    </view>
+  </view>
+
+  <!-- 设置页 -->
+  <view class="page" wx:else>
+    <view class="setup-wrap">
+      <scroll-view class="fill" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="setup-inner">
+          <view class="card">
+            <view class="card-title">添加 / 修改商品</view>
+            <view class="form-row">
+              <view class="field">
+                <text class="field-label">序号</text>
+                <input class="inp" type="number" placeholder="起" placeholder-class="ph" value="{{inFrom}}" data-key="inFrom" bindinput="onField" />
+              </view>
+              <text class="to">至</text>
+              <view class="field">
+                <text class="field-label"> </text>
+                <input class="inp" type="number" placeholder="止（可空）" placeholder-class="ph" value="{{inTo}}" data-key="inTo" bindinput="onField" />
+              </view>
+            </view>
+            <view class="form-row two">
+              <view class="field">
+                <text class="field-label">价格 ¥</text>
+                <input class="inp" type="number" placeholder="0" placeholder-class="ph" value="{{inPrice}}" focus="{{focusPrice}}" data-key="inPrice" bindinput="onField" bindblur="onPriceBlur" />
+              </view>
+              <view class="field">
+                <text class="field-label">库存（空=不限）</text>
+                <input class="inp" type="number" placeholder="不限" placeholder-class="ph" value="{{inStock}}" data-key="inStock" bindinput="onField" />
+              </view>
+            </view>
+            <view class="btn-primary" hover-class="btn-hover" bindtap="onAdd">添加</view>
+            <view class="hint">序号区间用同一价格、库存批量添加；已存在的序号会更新价格，填了库存才会更新库存。</view>
+          </view>
+
+          <view class="card">
+            <view class="card-head">
+              <view class="card-title">今晚商品 <text class="count">{{countText}}</text></view>
+              <view class="head-actions">
+                <view class="btn-link" bindtap="onResetSold">已售清零</view>
+                <view class="btn-link danger" bindtap="onResetAll">新场次（清空）</view>
+              </view>
+            </view>
+            <view class="list-head"><text>序号</text><text>价格</text><text>库存</text><text></text></view>
+            <view class="list">
+              <view class="row" wx:for="{{list}}" wx:key="n">
+                <view class="row-no">{{item.n}}<text class="sold">已售{{item.sold}}</text></view>
+                <view class="price-wrap">
+                  <text class="yen-in">¥</text>
+                  <input class="inp price-in" type="number" value="{{item.pText}}" data-i="{{index}}" bindblur="onPriceEdit" />
+                </view>
+                <input class="inp stock-in" type="number" placeholder="不限" placeholder-class="ph" value="{{item.sText}}" data-i="{{index}}" bindblur="onStockEdit" />
+                <view class="del" hover-class="del-hover" data-n="{{item.n}}" bindtap="onDelete">✕</view>
+              </view>
+            </view>
+            <view class="empty small" wx:if="{{!list.length}}">暂无商品</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

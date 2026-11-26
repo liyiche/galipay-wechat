@@ -1,0 +1,15 @@
+page {
+  --pink: #5aa9d6;
+  --pink-2: #7cc4e8;
+  --pink-soft: #eaf4fb;
+  --ink: #22323d;
+  --muted: #7f93a0;
+  --line: #dbe8f1;
+  --card: #ffffff;
+  --bg: #f3f8fc;
+  --radius: 16px;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}

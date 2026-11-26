@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/index/index"],
+  "window": {
+    "navigationBarTitleText": "脆皮捏捏",
+    "navigationBarBackgroundColor": "#5aa9d6",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f3f8fc",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
