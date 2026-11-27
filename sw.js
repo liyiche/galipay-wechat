@@ -1,4 +1,4 @@
-const CACHE = 'galipay-v10';
+const CACHE = 'galipay-v11';
 const ASSETS = [
   './',
   'index.html',

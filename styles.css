@@ -98,15 +98,13 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 6px;
-  max-height: 50px;
-  overflow-y: auto;
-  margin-top: 6px;
+  gap: 3px 5px;
+  margin-top: 4px;
 }
 .chips:empty { display: none; }
 .chip {
-  font-size: 13px;
-  padding: 2px 8px;
+  font-size: 12px;
+  padding: 1px 7px;
   border-radius: 999px;
   background: rgba(255, 255, 255, .25);
   white-space: nowrap;
@@ -200,15 +198,15 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 10px 4px;
-  border-radius: 14px;
+  padding: 6px 4px;
+  border-radius: 12px;
   background: #fff;
   border: 2px solid var(--line);
   transition: transform .08s;
 }
 .rule:active { transform: scale(.96); }
-.rule-name { font-size: 14px; color: var(--muted); font-weight: 600; }
-.rule-val { font-size: 22px; font-weight: 800; color: var(--muted); }
+.rule-name { font-size: 13px; color: var(--muted); font-weight: 600; }
+.rule-val { font-size: 18px; line-height: 1.2; font-weight: 800; color: var(--muted); }
 .rule.on {
   border-color: var(--pink);
   background: var(--pink-soft);
@@ -217,8 +215,8 @@ input { font: inherit; color: inherit; user-select: text; -webkit-user-select: t
 
 .actions { flex: none; display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
 .btn-clear, .btn-done {
-  padding: 12px;
-  border-radius: 14px;
+  padding: 9px;
+  border-radius: 12px;
   font-weight: 700;
   font-size: 16px;
 }
@@ -376,7 +374,7 @@ input:focus { border-color: var(--pink); }
 @media (max-height: 700px) {
   #total { font-size: 44px; }
   .total-card { padding: 8px 12px; }
-  .rule { padding: 7px 4px; }
-  .rule-val { font-size: 18px; }
+  .rule { padding: 4px; }
+  .rule-val { font-size: 16px; }
   .item .no { font-size: 18px; }
 }
